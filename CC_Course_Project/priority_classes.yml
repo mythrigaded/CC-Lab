@@ -1,0 +1,26 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: cloudops-high
+value: 1000
+globalDefault: false
+preemptionPolicy: Never
+description: "High priority CloudOps workloads"
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: cloudops-medium
+value: 500
+globalDefault: false
+preemptionPolicy: Never
+description: "Medium priority CloudOps workloads"
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: cloudops-low
+value: 100
+globalDefault: false
+preemptionPolicy: Never
+description: "Low priority CloudOps workloads"
