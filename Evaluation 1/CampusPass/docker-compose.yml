@@ -1,0 +1,32 @@
+services:
+
+  event-service:
+    build: ./event-service
+    container_name: campuspass-event-service
+    ports:
+      - "3001:3001"
+    networks:
+      - campuspass-network
+
+  seat-service:
+    build: ./seat-service
+    container_name: campuspass-seat-service
+    ports:
+      - "3002:3002"
+    networks:
+      - campuspass-network
+
+  booking-service:
+    build: ./booking-service
+    container_name: campuspass-booking-service
+    ports:
+      - "3003:3003"
+    networks:
+      - campuspass-network
+    depends_on:
+      - event-service
+      - seat-service
+
+networks:
+  campuspass-network:
+    driver: bridge
